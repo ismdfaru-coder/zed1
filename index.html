@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Partly AI compares car-part prices across UK specialists and major online retailers.">
+  <title>Partly AI — Find any car part</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="page-grid" aria-hidden="true"></div>
+  <div class="aurora aurora-one" aria-hidden="true"></div>
+  <div class="aurora aurora-two" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Partly AI home">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" role="img"><path d="M13.3 2.7 5.7 13.2h5.4l-.5 8.1 7.7-11h-5.5l.5-7.6Z"/></svg>
+      </span>
+      <span>Partly</span>
+      <span class="beta-pill">AI</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#search">AI search</a>
+      <a href="#coverage">Retailers</a>
+      <button class="nav-button" type="button" data-info="api">API</button>
+      <button class="nav-button" type="button" data-info="pricing">Pricing</button>
+      <button class="nav-button mobile-nav-action" type="button" data-mobile-dialog="signin-dialog">Sign in</button>
+      <button class="nav-button mobile-nav-action" type="button" data-mobile-dialog="access-dialog">Get early access</button>
+    </nav>
+
+    <div class="header-actions">
+      <button class="text-button" id="sign-in-button" type="button">Sign in</button>
+      <button class="primary-button compact" id="early-access-button" type="button">Get early access</button>
+    </div>
+
+    <button class="menu-button" type="button" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero" id="search">
+      <div class="eyebrow reveal">
+        <span class="eyebrow-dot"></span>
+        AI car parts comparison · interactive preview
+      </div>
+
+      <h1 class="reveal delay-one">One search. Every part.<br><span>Every trusted retailer.</span></h1>
+      <p class="hero-copy reveal delay-two">Describe the part you need and preview how our AI agents compare listings from the UK’s leading specialists and online retailers.</p>
+
+      <div class="agent-shell reveal delay-three" id="agent-shell">
+        <div class="shell-topbar">
+          <div class="agent-identity">
+            <span class="agent-avatar">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6l1 3h2a3 3 0 0 1 3 3v7a3 3 0 0 1-3 3H6a3 3 0 0 1-3-3V9a3 3 0 0 1 3-3h2l1-3Zm-1 8a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm8 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-6 5h4"/></svg>
+            </span>
+            <div>
+              <strong>Partly Agent</strong>
+              <span><i></i> Ready to search</span>
+            </div>
+          </div>
+          <span class="secure-label">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 2.8 8.2 7 10 4.2-1.8 7-5.5 7-10V6l-7-3Z"/></svg>
+            Secure search
+          </span>
+        </div>
+
+        <div class="conversation">
+          <div class="assistant-message">
+            <span class="spark-icon" aria-hidden="true">✦</span>
+            <p>What part are you looking for? Add a registration, make or model and I’ll handle the rest.</p>
+          </div>
+
+          <form class="search-composer" id="part-form">
+            <button class="composer-action" id="vehicle-button" type="button" aria-label="Add vehicle">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-5l2-5h12l2 5v5M6 11h12M7 16v2M17 16v2M7.5 14h.01M16.5 14h.01"/></svg>
+              <span id="vehicle-button-label">Add vehicle</span>
+            </button>
+            <div class="composer-divider"></div>
+            <label class="sr-only" for="part-query">Search for a car part</label>
+            <input id="part-query" name="query" type="text" autocomplete="off" placeholder="Try “front brake pads for a 2019 BMW 3 Series”" value="">
+            <button class="submit-search" type="submit" aria-label="Search parts">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 12 6-6 6 6M12 6v12"/></svg>
+            </button>
+          </form>
+          <p class="form-error" id="search-error" role="alert"></p>
+
+          <div class="suggestions" aria-label="Suggested searches">
+            <button type="button" data-query="Alternator for Ford Focus 2020">Alternator · Ford Focus</button>
+            <button type="button" data-query="Oil filter for VW Golf Mk7">Oil filter · VW Golf</button>
+            <button type="button" data-query="Timing belt kit for Vauxhall Astra">Timing belt · Astra</button>
+          </div>
+        </div>
+
+        <div class="trust-row">
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg> No account needed</span>
+          <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2v20M2 12h20"/></svg> Demonstration data</span>
+          <span class="powered">Powered by <strong>Partly AI</strong></span>
+        </div>
+      </div>
+
+      <div class="coverage-strip reveal delay-four" id="coverage">
+        <span class="coverage-label">Searching across</span>
+        <div class="logo-cloud" aria-label="Supported retailers">
+          <span><b class="logo-symbol euro">E</b> Euro Car Parts</span>
+          <span><b class="logo-symbol gsf">G</b> GSF</span>
+          <span><b class="logo-symbol halfords">H</b> Halfords</span>
+          <span><b class="logo-symbol amazon">a</b> amazon</span>
+          <span><b class="logo-symbol ebay">e</b> ebay</span>
+          <span class="more-retailers">+15 more</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="scan-section" id="scan-section" aria-live="polite" aria-hidden="true">
+      <div class="scan-card" role="status" aria-label="AI comparison in progress">
+        <div class="scan-orbit" aria-hidden="true">
+          <div class="orbit-ring ring-one"></div>
+          <div class="orbit-ring ring-two"></div>
+          <span class="scan-core">✦</span>
+          <span class="orbit-dot dot-one"></span>
+          <span class="orbit-dot dot-two"></span>
+          <span class="orbit-dot dot-three"></span>
+        </div>
+        <div class="scan-copy">
+          <span class="scan-kicker">Partly Agent is working</span>
+          <h2 id="scan-title">Understanding your request</h2>
+          <p id="scan-detail">Identifying vehicle compatibility and exact part specifications…</p>
+          <div class="scan-progress" id="scan-progress" role="progressbar" aria-label="Search progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="12"><span id="scan-progress-bar"></span></div>
+          <div class="agent-steps">
+            <span class="active"><i></i> Understand</span>
+            <span><i></i> Scan demo data</span>
+            <span><i></i> Compare</span>
+          </div>
+          <button class="cancel-search" id="cancel-search" type="button">Cancel search</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="results-section" id="results-section" aria-hidden="true">
+      <div class="results-heading">
+        <div>
+          <span class="section-kicker">Example comparison</span>
+          <h2 id="results-title" tabindex="-1">Best matches for <span id="result-query">your search</span></h2>
+          <p id="results-summary">Generated from demonstration data across UK seller types.</p>
+        </div>
+        <div class="results-meta">
+          <span><i></i> Demo ready</span>
+          <span id="result-count">20 results</span>
+          <button type="button" id="new-search-button">New search</button>
+        </div>
+      </div>
+
+      <div class="results-toolbar" aria-label="Comparison controls">
+        <label for="sort-results">Sort by
+          <select id="sort-results">
+            <option value="recommended">Recommended</option>
+            <option value="total">Lowest delivered price</option>
+            <option value="delivery">Fastest delivery</option>
+            <option value="rating">Seller rating</option>
+          </select>
+        </label>
+        <label class="check-control"><input id="stock-filter" type="checkbox"><span></span> In stock only</label>
+        <span class="vehicle-context" id="vehicle-context">No vehicle added</span>
+      </div>
+
+      <div class="demo-notice">
+        <strong>Interactive product demo</strong>
+        <span>Prices, availability and compatibility below are illustrative—not live retailer offers. Always verify fitment with the seller.</span>
+      </div>
+
+      <div class="comparison-panel">
+        <div class="comparison-column specialists">
+          <div class="column-header">
+            <div>
+              <span class="column-icon specialist-icon">S</span>
+              <div><span>UK car part specialists</span><small id="specialist-count">10 example stores</small></div>
+            </div>
+            <span class="best-label">Best compatibility</span>
+          </div>
+          <div class="result-list" id="specialist-results"></div>
+        </div>
+
+        <div class="comparison-column retailers">
+          <div class="column-header">
+            <div>
+              <span class="column-icon retailer-icon">R</span>
+              <div><span>Major retail platforms</span><small id="retailer-count">10 example stores</small></div>
+            </div>
+            <span class="best-label">Widest choice</span>
+          </div>
+          <div class="result-list" id="retailer-results"></div>
+        </div>
+      </div>
+
+      <div class="verdict-card">
+        <span class="verdict-icon">✦</span>
+        <div>
+          <strong>Partly AI verdict</strong>
+          <p id="verdict-copy">Best specialist value with verified compatibility, compared with the lowest marketplace price.</p>
+        </div>
+        <button type="button" id="share-button" aria-label="Share comparison">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a3 3 0 1 0-2.8-4A3 3 0 0 0 15 5l-6 3.5a3 3 0 1 0 0 5L15 17a3 3 0 1 0 1-1.7l-6-3.5a3 3 0 0 0 0-.6L16 7.7A3 3 0 0 0 18 8Z"/></svg>
+          Share
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand footer-brand" href="#">
+      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.3 2.7 5.7 13.2h5.4l-.5 8.1 7.7-11h-5.5l.5-7.6Z"/></svg></span>
+      <span>Partly</span>
+    </a>
+    <span>© 2026 Partly AI</span>
+    <nav aria-label="Footer navigation">
+      <button type="button" data-info="privacy">Privacy</button>
+      <button type="button" data-info="terms">Terms</button>
+      <button type="button" data-info="api">API docs</button>
+      <button type="button" data-info="contact">Contact</button>
+    </nav>
+  </footer>
+
+  <dialog class="app-dialog" id="vehicle-dialog" aria-labelledby="vehicle-dialog-title">
+    <form class="dialog-card" id="vehicle-form" method="dialog">
+      <div class="dialog-header">
+        <div><span class="section-kicker">Vehicle details</span><h2 id="vehicle-dialog-title">Find parts that match</h2></div>
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Close dialog">×</button>
+      </div>
+      <p class="dialog-intro">Add basic vehicle details to improve the example match. Registration lookup requires a future vehicle-data API and is not performed in this demo.</p>
+      <div class="vehicle-form-grid">
+        <label>Year<input id="vehicle-year" name="year" type="number" min="1980" max="2026" placeholder="2019" required></label>
+        <label>Make<input id="vehicle-make" name="make" type="text" placeholder="BMW" required></label>
+        <label>Model<input id="vehicle-model" name="model" type="text" placeholder="3 Series" required></label>
+        <label>Engine <span>optional</span><input id="vehicle-engine" name="engine" type="text" placeholder="320d 2.0"></label>
+      </div>
+      <p class="form-error" id="vehicle-error" role="alert"></p>
+      <div class="dialog-actions">
+        <button class="secondary-button" id="clear-vehicle" type="button">Clear vehicle</button>
+        <button class="primary-button" type="submit">Use this vehicle</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="app-dialog" id="access-dialog" aria-labelledby="access-dialog-title">
+    <form class="dialog-card small-dialog" id="access-form">
+      <div class="dialog-header">
+        <div><span class="section-kicker">Private beta</span><h2 id="access-dialog-title">Get early access</h2></div>
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Close dialog">×</button>
+      </div>
+      <p class="dialog-intro">Join the product updates list. Your email is stored only in this browser for this frontend demo.</p>
+      <label class="full-field">Work email<input id="access-email" name="email" type="email" autocomplete="email" placeholder="you@company.co.uk" required></label>
+      <p class="form-error" id="access-error" role="alert"></p>
+      <button class="primary-button full-button" type="submit">Request access</button>
+    </form>
+  </dialog>
+
+  <dialog class="app-dialog" id="signin-dialog" aria-labelledby="signin-dialog-title">
+    <form class="dialog-card small-dialog" id="signin-form">
+      <div class="dialog-header">
+        <div><span class="section-kicker">Account</span><h2 id="signin-dialog-title">Sign in to Partly</h2></div>
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Close dialog">×</button>
+      </div>
+      <p class="dialog-intro">Authentication is shown for the interface preview. A secure account backend is required before production use.</p>
+      <label class="full-field">Email<input name="email" type="email" autocomplete="email" placeholder="you@example.com" required></label>
+      <label class="full-field">Password<input name="password" type="password" autocomplete="current-password" minlength="8" placeholder="At least 8 characters" required></label>
+      <p class="form-error" id="signin-error" role="alert"></p>
+      <button class="primary-button full-button" type="submit">Continue</button>
+    </form>
+  </dialog>
+
+  <dialog class="app-dialog" id="info-dialog" aria-labelledby="info-dialog-title">
+    <article class="dialog-card small-dialog">
+      <div class="dialog-header">
+        <div><span class="section-kicker" id="info-dialog-kicker">Partly AI</span><h2 id="info-dialog-title">Information</h2></div>
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Close dialog">×</button>
+      </div>
+      <div class="info-content" id="info-dialog-content"></div>
+      <button class="secondary-button full-button" type="button" data-close-dialog>Close</button>
+    </article>
+  </dialog>
+
+  <dialog class="app-dialog" id="offer-dialog" aria-labelledby="offer-dialog-title">
+    <article class="dialog-card offer-dialog-card">
+      <div class="dialog-header">
+        <div><span class="section-kicker">Example listing</span><h2 id="offer-dialog-title">Offer details</h2></div>
+        <button class="dialog-close" type="button" data-close-dialog aria-label="Close dialog">×</button>
+      </div>
+      <div id="offer-dialog-content"></div>
+    </article>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
